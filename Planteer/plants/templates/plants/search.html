@@ -1,4 +1,3 @@
-
 {% extends 'main/base.html' %}
 
 {% block title %}Search Plants | Planteer{% endblock %}
@@ -30,18 +29,7 @@
 
         <div class="plants-grid">
             {% for plant in plants %}
-                <a href="{% url 'plant_detail' plant.id %}"
-                   class="plant-card">
-
-                    <img src="{{ plant.image.url }}"
-                         alt="{{ plant.name }}">
-
-                    <h3>{{ plant.name }}</h3>
-
-                    <p>{{ plant.about|truncatewords:8 }}</p>
-
-                    <span>{{ plant.get_category_display }}</span>
-                </a>
+                {% include 'plants/plant_card.html' %}
             {% empty %}
                 <p>No plants found.</p>
             {% endfor %}

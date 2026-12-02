@@ -1,6 +1,5 @@
-
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Plant, Comment
+from .models import Plant, Comment, Country
 from .forms import PlantForm, CommentForm
 
 
@@ -9,6 +8,7 @@ def all_plants(request):
 
     category = request.GET.get('category')
     is_edible = request.GET.get('is_edible')
+    country = request.GET.get('country')
 
     if category:
         plants = plants.filter(category=category)
@@ -16,11 +16,16 @@ def all_plants(request):
     if is_edible in ['true', 'false']:
         plants = plants.filter(is_edible=(is_edible == 'true'))
 
+    if country and country.isdecimal():
+        plants = plants.filter(countries__id=country)
+
     context = {
         'plants': plants,
         'categories': Plant.CategoryChoices.choices,
         'selected_category': category,
         'selected_edible': is_edible,
+        'countries': Country.objects.all(),
+        'selected_country': country,
     }
 
     return render(request, 'plants/all_plants.html', context)
@@ -37,7 +42,6 @@ def add_plant(request):
         form = PlantForm()
 
     return render(request, 'plants/add_plant.html', {'form': form})
-
 
 
 def plant_detail(request, plant_id):
@@ -72,6 +76,7 @@ def plant_detail(request, plant_id):
 
     return render(request, 'plants/plant_detail.html', context)
 
+
 def update_plant(request, plant_id):
     plant = get_object_or_404(Plant, id=plant_id)
 
@@ -101,6 +106,7 @@ def delete_plant(request, plant_id):
         'plant': plant,
     })
 
+
 def search_plants(request):
     query = request.GET.get('q', '').strip()
 
@@ -114,4 +120,13 @@ def search_plants(request):
     return render(request, 'plants/search.html', {
         'plants': plants,
         'query': query
+    })
+def country_detail(request, country_id):
+    country = get_object_or_404(Country, id=country_id)
+
+    plants = Plant.objects.filter(countries=country)
+
+    return render(request, 'plants/country_detail.html', {
+        'country': country,
+        'plants': plants,
     })

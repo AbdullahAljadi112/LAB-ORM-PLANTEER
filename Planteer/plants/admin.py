@@ -1,3 +1,6 @@
 from django.contrib import admin
+from .models import Plant, Country, Comment
 
-# Register your models here.
+admin.site.register(Plant)
+admin.site.register(Country)
+admin.site.register(Comment)

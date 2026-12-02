@@ -1,6 +1,5 @@
-
 from django import forms
-from .models import Plant
+from .models import Plant, Comment
 
 
 class PlantForm(forms.ModelForm):
@@ -13,8 +12,12 @@ class PlantForm(forms.ModelForm):
             'image',
             'category',
             'is_edible',
+            'countries',
         ]
-from .models import Comment
+
+        widgets = {
+            'countries': forms.CheckboxSelectMultiple(),
+        }
 
 
 class CommentForm(forms.ModelForm):

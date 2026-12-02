@@ -1,4 +1,3 @@
-
 {% extends 'main/base.html' %}
 
 {% block title %}{{ plant.name }} | Planteer{% endblock %}
@@ -26,6 +25,24 @@
                 <strong>Edible:</strong>
                 {% if plant.is_edible %}Yes{% else %}No{% endif %}
             </p>
+
+            <h2>Native Countries</h2>
+
+            {% for country in plant.countries.all %}
+                <p>
+                    <a href="{% url 'country_detail' country.id %}"
+                       style="display: inline-flex; align-items: center; gap: 8px;">
+
+                        <img src="{{ country.flag.url }}"
+                             alt="{{ country.name }}"
+                             style="width: 35px; height: 25px; object-fit: contain;">
+
+                        {{ country.name }}
+                    </a>
+                </p>
+            {% empty %}
+                <p>No countries added.</p>
+            {% endfor %}
         </div>
     </div>
 
@@ -67,11 +84,7 @@
 
     <div class="plants-grid">
         {% for related in related_plants %}
-            <a href="{% url 'plant_detail' related.id %}" class="plant-card">
-                <img src="{{ related.image.url }}" alt="{{ related.name }}">
-                <h3>{{ related.name }}</h3>
-                <p>{{ related.about|truncatewords:8 }}</p>
-            </a>
+            {% include 'plants/plant_card.html' with plant=related %}
         {% empty %}
             <p>No related plants found.</p>
         {% endfor %}
